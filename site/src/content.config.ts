@@ -49,7 +49,7 @@ const events = defineCollection({
   loader: file('src/data/events.yaml'),
   schema: z.object({
     title: z.string(),
-    kind: z.enum(['mixer', 'special', 'hacky-hour', 'field-trip']).default('mixer'),
+    kind: z.enum(['mixer', 'special', 'hacky-hour', 'field-trip', 'partner']).default('mixer'), // partner: co-hosted, never the "next" night
     start: z.coerce.date(),
     end: z.coerce.date(),
     venue: z.object({ name: z.string(), address: z.string().optional() }),

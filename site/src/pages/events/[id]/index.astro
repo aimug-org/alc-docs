@@ -40,7 +40,7 @@ const speakerName = new Map((await getCollection('speakers')).map((s) => [s.id, 
 const lineup = lineupEntries(ev).map(({ speaker }) => speakerName.get(speaker) ?? speaker);
 
 const place = (v: { name: string; address?: string }) => (v.address ? `${v.name}, ${v.address}` : v.name);
-const kindLabel: Record<string, string> = { special: 'Special edition', 'hacky-hour': 'Hacky Hour', 'field-trip': 'Field trip' };
+const kindLabel: Record<string, string> = { special: 'Special edition', 'hacky-hour': 'Hacky Hour', 'field-trip': 'Field trip', partner: 'Co-hosted' };
 const pageUrl = new URL(nightUrl(ev.id), Astro.site).href;
 const ld = eventLd(ev, pageUrl);
 const description = e.summary ?? `AIMUG ${e.title}, ${fmtDay(e.start, { year: 'numeric' })}: the talks, recordings and notes from the night.`;
@@ -74,7 +74,7 @@ const btn2 = 'rounded-full border-2 border-text px-5 py-3 text-base font-bold te
       )}
     </header>
 
-    {upcoming && (
+    {upcoming && e.kind !== 'partner' && (
       <section aria-labelledby="lu-h" class="mt-12 flex max-w-[860px] flex-col gap-4">
         <h2 id="lu-h" class={h2}>Lineup</h2>
         {lineup.length ? (

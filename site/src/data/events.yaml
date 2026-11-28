@@ -592,6 +592,19 @@
     - speaker: colin-mcnamara
       title: "A security filter, switched off by a name: Black October, from a token bill to a security advisory"
 
+# Co-hosted, not an AIMUG night (kind partner: never the "next" night, listed under "Also coming up"): Antler's Jake O'Shea
+# organizes it with Austin's AI groups. Luma holds the RSVPs (hosts approve each one) and shows the street address only to
+# approved guests, so the venue gives the name alone. CST, -06:00.
+- id: "2026-12-03"
+  title: "Austin AI Community: Holiday Soirée"
+  kind: partner
+  start: 2026-12-03T18:00:00-06:00
+  end: 2026-12-03T21:00:00-06:00
+  venue: { name: "Pershing Hall, East Austin" }
+  online: false
+  rsvp: { luma: "https://luma.com/atxaiholidays26" }
+  summary: "Austin's AI communities throw one holiday party, co-hosted by AIMUG, AITX, Hack AI, Gauntlet, Toolhouse, Dreambase, The AI Collective and Organized AI with Antler. Free, with a suggested $10 donation or a small gift; all of it goes to SAFE Austin's Holidays program, which gets gifts to families in need. NVIDIA donated an RTX Pro 5000 Blackwell GPU, raffled off at the party for SAFE."
+
 # On the 2026 schedule. The end time follows the Monday format.
 
 - id: "2026-12-07"

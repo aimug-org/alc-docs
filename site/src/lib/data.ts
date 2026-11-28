@@ -27,9 +27,10 @@ export type LineupEntry = { speaker: string; title?: string; intro?: string; rel
 /** An event's lineup with every entry as an object (a bare speaker id becomes { speaker }). */
 export const lineupEntries = (e: Event): LineupEntry[] => e.data.lineup.map((x) => (typeof x === 'string' ? { speaker: x } : x));
 
-/** The next event that hasn't ended yet, or undefined. */
+/** The next AIMUG event that hasn't ended yet, or undefined. A co-hosted (partner) event is never it: the header, home
+ * page and intro deck stay on our own next night, and /events/ lists the partner event under "Also coming up". */
 export async function nextEvent(): Promise<Event | undefined> {
-  return (await allEvents()).find((e) => e.data.end >= now);
+  return (await allEvents()).find((e) => e.data.end >= now && e.data.kind !== 'partner');
 }
 
 export const thumb = (t: Talk) => t.data.thumbnail ?? `https://i.ytimg.com/vi/${t.data.youtubeId}/hqdefault.jpg`;

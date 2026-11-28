@@ -1,13 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { allEvents, eventLd, lineupEntries, publicTalks, fmtDay, fmtTime, now, type Event } from '../lib/data';
+import { allEvents, eventLd, lineupEntries, nextEvent, publicTalks, fmtDay, fmtTime, now, type Event } from '../lib/data';
 import { links } from '../data/site';
 import { moves, nightUrl } from '../components/content/content';
 
 const events = await allEvents();
 const upcoming = events.filter((e) => e.data.end >= now);
-const [next, ...later] = upcoming;
+const next = await nextEvent();
+const later = upcoming.filter((e) => e !== next);
 const past = events.filter((e) => e.data.end < now).reverse();
 const years = [...new Set(past.map((e) => e.id.slice(0, 4)))];
 
@@ -19,7 +20,7 @@ const hasPage = new Set(nights.map((e) => e.id));
 const pageOf = (e: Event) => (hasPage.has(e.id) ? nightUrl(e.id) : undefined);
 const ld = (e: Event) => eventLd(e, pageOf(e) ? new URL(nightUrl(e.id), Astro.site).href : undefined);
 
-const kindLabel: Record<string, string> = { special: 'Special edition', 'hacky-hour': 'Hacky Hour', 'field-trip': 'Field trip' };
+const kindLabel: Record<string, string> = { special: 'Special edition', 'hacky-hour': 'Hacky Hour', 'field-trip': 'Field trip', partner: 'Co-hosted' };
 const hours = (e: Event) => `${fmtTime(e.data.start)} to ${fmtTime(e.data.end)} CT`;
 const place = (v: { name: string; address?: string }) => (v.address ? `${v.name}, ${v.address}` : v.name);
 
