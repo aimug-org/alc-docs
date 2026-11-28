@@ -4,7 +4,7 @@ import { getCollection, getEntries } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import TalkCard from '../components/TalkCard.astro';
 import Thanks from '../components/Thanks.astro';
-import { eventLd as buildEventLd, publicTalks, upcomingTalks, nextEvent, lineupEntries, fmtDay, fmtDate, fmtTime } from '../lib/data';
+import { eventLd as buildEventLd, publicTalks, upcomingTalks, nextEvent, allEvents, lineupEntries, fmtDay, fmtDate, fmtTime, now } from '../lib/data';
 import { stats, links, channels } from '../data/site';
 import Icon from '../components/Icon.astro';
 import { nightUrl } from '../components/content/content';
@@ -13,6 +13,8 @@ import room from '../assets/photos/room-sep2025.jpg';
 import lab from '../assets/photos/lab-may2024.jpg';
 
 const next = await nextEvent();
+// Co-hosted (partner) events before the next meetup get one line in its card; they never take the next-meetup spot.
+const partners = (await allEvents()).filter((e) => e.data.kind === 'partner' && e.data.end >= now && (!next || e.data.start < next.data.start));
 const speakerName = new Map((await getCollection('speakers')).map((sp) => [sp.id, sp.data.name]));
 const live = await publicTalks();
 const soon = await upcomingTalks();
@@ -79,6 +81,9 @@ const countdown = days < 0 ? '' : days === 0 ? 'Tonight' : days === 1 ? 'In 1 da
               <a href="/events/" class="self-start rounded-full bg-gold px-7 py-4 text-lg font-bold text-ink no-underline">See events</a>
             </>
           )}
+          {partners.map((e) => (
+            <p class="m-0 text-base text-soft">Also coming up: <a href={nightUrl(e.id)} class="font-bold">{fmtDay(e.data.start).replace(',', '')}, {e.data.title}</a> (co-hosted).{e.data.rsvp.luma && <> <a href={e.data.rsvp.luma} class="font-bold">RSVP on Luma</a></>}</p>
+          ))}
         </div>
       </div>
     </div>
