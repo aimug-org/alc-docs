@@ -22,15 +22,20 @@ export async function allEvents(): Promise<Event[]> {
   return (await getCollection('events')).sort((a, b) => a.data.start.getTime() - b.data.start.getTime());
 }
 
+/** AIMUG's own events, oldest first: every event but the co-hosted (partner) ones, which get a page, a calendar file and
+ * an "Also coming up" card on /events/, and never a deck, a pitch slot or the next-meetup spot. */
+export async function ownEvents(): Promise<Event[]> {
+  return (await allEvents()).filter((e) => e.data.kind !== 'partner');
+}
+
 export type LineupEntry = { speaker: string; title?: string; intro?: string; releasePending?: boolean };
 
 /** An event's lineup with every entry as an object (a bare speaker id becomes { speaker }). */
 export const lineupEntries = (e: Event): LineupEntry[] => e.data.lineup.map((x) => (typeof x === 'string' ? { speaker: x } : x));
 
-/** The next AIMUG event that hasn't ended yet, or undefined. A co-hosted (partner) event is never it: the header, home
- * page and intro deck stay on our own next night, and /events/ lists the partner event under "Also coming up". */
+/** The next AIMUG event that hasn't ended yet, or undefined (never a partner event, see ownEvents). */
 export async function nextEvent(): Promise<Event | undefined> {
-  return (await allEvents()).find((e) => e.data.end >= now && e.data.kind !== 'partner');
+  return (await ownEvents()).find((e) => e.data.end >= now);
 }
 
 export const thumb = (t: Talk) => t.data.thumbnail ?? `https://i.ytimg.com/vi/${t.data.youtubeId}/hqdefault.jpg`;

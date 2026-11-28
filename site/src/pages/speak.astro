@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import ReleaseFields from '../components/speak/ReleaseFields.astro';
-import { allEvents, fmtDay, fmtTime, now } from '../lib/data';
+import { fmtDay, fmtTime, now, ownEvents } from '../lib/data';
 import { ui } from '../lib/speak';
 
 // Upcoming meetups still taking pitches: not started, lineup not announced yet.
-const open = (await allEvents()).filter((e) => e.data.start > now && !e.data.lineup.length && !((e.data.pitchDeadline ?? e.data.lineupDate) && (e.data.pitchDeadline ?? e.data.lineupDate)! <= now));
+const open = (await ownEvents()).filter((e) => e.data.start > now && !e.data.lineup.length && !((e.data.pitchDeadline ?? e.data.lineupDate) && (e.data.pitchDeadline ?? e.data.lineupDate)! <= now));
 const nextDeadline = open.find((e) => e.data.pitchDeadline);
 
 const pickLine = nextDeadline ? `Pitches close ${fmtDay(nextDeadline.data.pitchDeadline!, { weekday: 'long' })}. We pick the lineup that week and email you.` : 'We pick the lineup the week before the meetup and email you.';

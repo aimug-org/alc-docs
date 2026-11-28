@@ -8,7 +8,7 @@ import { moves, nightUrl } from '../components/content/content';
 const events = await allEvents();
 const upcoming = events.filter((e) => e.data.end >= now);
 const next = await nextEvent();
-const later = upcoming.filter((e) => e !== next);
+const later = upcoming.filter((e) => e.id !== next?.id); // by id: each collection read returns fresh objects
 const past = events.filter((e) => e.data.end < now).reverse();
 const years = [...new Set(past.map((e) => e.id.slice(0, 4)))];
 
