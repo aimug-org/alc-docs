@@ -69,7 +69,7 @@ export const eventLd = (e: Event, url = 'https://aimug.org/events/') => {
   return {
     '@context': 'https://schema.org',
     '@type': 'Event',
-    name: `AIMUG ${e.data.title}`,
+    name: e.data.kind === 'partner' ? e.data.title : `AIMUG ${e.data.title}`, // a co-hosted event keeps its own name
     startDate: chicagoIso(e.data.start),
     endDate: chicagoIso(e.data.end),
     eventAttendanceMode: e.data.online ? 'https://schema.org/MixedEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
