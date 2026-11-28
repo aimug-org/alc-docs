@@ -136,7 +136,7 @@ Casual hangs, cold beer, hot wings, and podcast interviews with speakers.
 ### 🌐 Community Links
 - **Community Site**: [AIMUG.org](https://aimug.org)
 - **Discord**: Join our active community discussions
-- **Newsletter**: [Subscribe for updates](https://newsletter.aimug.org)
+- **Newsletter**: [Subscribe for updates](/community/#newsletter)
 
 ## 🎬 Recording
 

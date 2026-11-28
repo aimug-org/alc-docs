@@ -66,7 +66,7 @@ Want to be part of Austin's most active AI developer community?
 - **November Showcase**: Wednesday, November 5th at ACC RGC 3000
 
 ### Stay Connected
-- 📧 [Subscribe to our newsletter](https://newsletter.aimug.org)
+- 📧 [Subscribe to our newsletter](/community/#newsletter)
 - 💬 [Join our Discord](https://discord.com/invite/JzWgadPFQd)
 - 🐦 [Follow us on Twitter](https://twitter.com/AustinLangChain)
 

@@ -53,4 +53,4 @@ If you're interested in LangChain, agent architectures, or AI middleware, join o
 - **Where**: Virtual Meeting (details in our newsletter)
 - **Who**: Open to all interested in LangChain and AI middleware
 
-[Subscribe to our newsletter](https://newsletter.aimug.org/#subscribe-form) to receive meeting links and updates on upcoming sessions.
+[Subscribe to our newsletter](/community/#newsletter) to receive meeting links and updates on upcoming sessions.
