@@ -12,7 +12,7 @@ Implementation guides, tools, and community resources for August 2025.
 - **[AIMUG.org](https://aimug.org)** - Official website
 - **[Support AIMUG](https://aimug.org/support)** - Join our community support initiative
 - **[Discord](https://discord.gg/JzWgadPFQd)** - Active community discussions
-- **[Newsletter](https://newsletter.aimug.org)** - Subscribe for updates
+- **[Newsletter](/community/#newsletter)** - Subscribe for updates
 
 ### Documentation
 - **[LangChain Docs](https://python.langchain.com)** - Official LangChain documentation

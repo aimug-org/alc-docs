@@ -91,7 +91,7 @@ Join via Zoom: [https://us06web.zoom.us/j/83055251635?pwd=9guINZ3AbkPJLjaG4aFCa3
 
 - [View the presentation slides (PDF)](https://github.com/aimug-org/austin_langchain/blob/main/resources/presentations/2025-09-10-Austin-LangChain-AIMUG%20.pdf)
 - [Full event documentation →](/docs/sep-2025)
-- [Join our newsletter](https://newsletter.aimug.org)
+- [Join our newsletter](/community/#newsletter)
 
 ## What to Bring
 

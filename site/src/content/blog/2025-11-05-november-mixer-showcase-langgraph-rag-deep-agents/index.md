@@ -307,7 +307,7 @@ The **AI Middleware Users Group** believes in "Learning in the Open." We explore
 Whether you're a seasoned AI developer or just getting started with LangChain and AI middleware, AIMUG offers a welcoming community for learning and growth.
 
 - **Website:** [aimug.org](https://aimug.org)
-- **Newsletter:** [newsletter.aimug.org](https://newsletter.aimug.org)
+- **Newsletter:** [aimug.org/community](/community/#newsletter)
 - **Discord:** [Join our Discord](https://discord.com/invite/JzWgadPFQd)
 - **GitHub:** [github.com/aimug-org](https://github.com/aimug-org)
 

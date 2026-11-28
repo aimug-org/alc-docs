@@ -10,6 +10,7 @@ const next = await nextEvent();
   <p>The lineup before each meetup, then the talks once they are up. About two emails a month.</p>
   <form action={links.newsletter} method="post" class="flex flex-wrap gap-2.5">
     <label for="em" class="sr-only">Email</label>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
     <input id="em" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="min-w-0 flex-[1_1_240px] rounded-xl border-2 border-edge bg-ink px-3.5 py-3 text-text placeholder:text-muted" />
     <button type="submit" class="min-h-[52px] cursor-pointer rounded-xl border-0 bg-gold px-6 font-bold text-ink">Subscribe</button>
   </form>

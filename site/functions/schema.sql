@@ -51,3 +51,11 @@ CREATE TABLE IF NOT EXISTS sponsor_inquiries (
 );
 
 CREATE INDEX IF NOT EXISTS sponsor_inquiries_created_at ON sponsor_inquiries (created_at);
+
+-- Newsletter signup rate limit (functions/api/subscribe.js): one row per confirm email sent. Created on first use with
+-- IF NOT EXISTS, so an existing database needs no migration. Rows older than the window are never read; prune at will.
+CREATE TABLE IF NOT EXISTS signups (
+  ip_hash TEXT NOT NULL,               -- SHA-256 of IP_SALT + client IP; the raw IP is never stored
+  created_at TEXT NOT NULL             -- ISO 8601 UTC
+);
+CREATE INDEX IF NOT EXISTS signups_ip ON signups (ip_hash, created_at);

@@ -12,7 +12,7 @@ export const links = {
   x: 'https://x.com/AustinLangChain',
   meetup: 'https://www.meetup.com/austin-langchain-ai-group/',
   github: 'https://github.com/aimug-org',
-  newsletter: 'https://buttondown.com/api/emails/embed-subscribe/aimug.org',
+  newsletter: '/api/subscribe',
   officeHours: 'https://meet.google.com/fsm-nawg-cng',
 };
 
