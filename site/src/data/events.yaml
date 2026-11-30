@@ -603,7 +603,7 @@
   venue: { name: "Pershing Hall, East Austin" }
   online: false
   rsvp: { luma: "https://luma.com/atxaiholidays26" }
-  summary: "Austin's AI communities throw one holiday party, co-hosted by AIMUG, AITX, Hack AI, Gauntlet, Toolhouse, Dreambase, The AI Collective and Organized AI with Antler. Free, with a suggested $10 donation or a small gift; all of it goes to SAFE Austin's Holidays program, which gets gifts to families in need. NVIDIA donated an RTX Pro 5000 Blackwell GPU, raffled off at the party for SAFE."
+  summary: "Austin's AI communities throw one holiday party, co-hosted by AIMUG, AITX, Hack AI, Gauntlet, Toolhouse, Dreambase, The AI Collective and Organized AI with Antler. Free, with a suggested $10 donation or a small gift; all of it goes to SAFE Austin's Holidays program, which gets gifts to families in need. There will be a GPU raffle at the party, for SAFE."
 
 # On the 2026 schedule. The end time follows the Monday format.
 
