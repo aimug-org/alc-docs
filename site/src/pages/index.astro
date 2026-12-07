@@ -42,6 +42,13 @@ const h2s = 'm-0 font-display text-[clamp(32px,4vw,44px)] leading-none font-norm
 const ctDay = (d: Date) => Date.parse(d.toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }));
 const days = next ? Math.round((ctDay(next.data.start) - ctDay(new Date())) / 864e5) : -1;
 const countdown = days < 0 ? '' : days === 0 ? 'Tonight' : days === 1 ? 'In 1 day' : `In ${days} days`;
+// From a week out, "On stage" shows the next night's lineup instead of the last recorded night's speakers.
+const onDeck = next && days >= 0 && days <= 7 ? lineupEntries(next) : [];
+const stage = onDeck.length
+  ? (await getEntries(onDeck.map((e) => ({ collection: 'speakers' as const, id: e.speaker })))).map((s, i) => ({ s, title: onDeck[i].title })).filter((c) => c.s)
+  : faces.map((s) => ({ s, title: talkOf(s!.id)?.data.title.split(':')[0] }));
+const stageDate = onDeck.length ? next!.data.start : nightDate;
+const stageHeading = onDeck.length && days === 0 ? 'On stage tonight' : stageDate && `On stage, ${fmtDate(stageDate, { weekday: undefined })}`;
 ---
 <Base jsonld={eventLd || undefined}>
   <section aria-labelledby="next-h" class="relative overflow-hidden">
@@ -149,23 +156,20 @@ const countdown = days < 0 ? '' : days === 0 ? 'Tonight' : days === 1 ? 'In 1 da
   </section>
   </div>
 
-  {faces.length > 0 && nightDate && (
+  {stage.length > 0 && stageHeading && (
     <section aria-labelledby="faces-h" class="mx-auto max-w-[1240px] px-4 pt-14 pb-6 sm:px-8">
       <div class="mb-7 flex flex-wrap items-end justify-between gap-3">
-        <h2 id="faces-h" class={h2s}>On stage, {fmtDate(nightDate, { weekday: undefined })}</h2>
+        <h2 id="faces-h" class={h2s}>{stageHeading}</h2>
         <a href="/speakers/" class="inline-flex min-h-[44px] items-center font-bold no-underline">Everyone who's spoken</a>
       </div>
       <div data-pagefind-ignore="all" class="grid grid-cols-2 gap-4 sm:grid-cols-[repeat(auto-fit,minmax(min(100%,180px),1fr))] sm:gap-6">
-        {faces.map((s) => {
-          const t = talkOf(s!.id);
-          return (
-            <a href={`/speakers/${s!.id}/`} class="lift flex flex-col gap-2.5 rounded-[18px] text-text no-underline">
-              {s!.data.photo ? <img src={s!.data.photo} alt={s!.data.name} loading="lazy" class="aspect-square w-full rounded-[18px] object-cover" /> : <span class="aspect-square w-full rounded-[18px] bg-panel"></span>}
-              <span class="text-xl font-bold">{s!.data.name}</span>
-              {t && <span class="-mt-1.5 text-base text-muted">{t.data.title.split(':')[0]}</span>}
-            </a>
-          );
-        })}
+        {stage.map(({ s, title }) => (
+          <a href={`/speakers/${s!.id}/`} class="lift flex flex-col gap-2.5 rounded-[18px] text-text no-underline">
+            {s!.data.photo ? <img src={s!.data.photo} alt={s!.data.name} loading="lazy" class="aspect-square w-full rounded-[18px] object-cover" /> : <span class="aspect-square w-full rounded-[18px] bg-panel"></span>}
+            <span class="text-xl font-bold">{s!.data.name}</span>
+            {title && <span class="-mt-1.5 text-base text-muted">{title}</span>}
+          </a>
+        ))}
       </div>
     </section>
   )}
