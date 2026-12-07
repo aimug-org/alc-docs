@@ -1,0 +1,16 @@
+---
+// The meetup-email signup card. Posts to the double opt-in function in functions/api/subscribe.js.
+import { links } from '../data/site';
+interface Props { id?: string; class?: string }
+const { id, class: cls = '' } = Astro.props;
+---
+<form id={id} action={links.newsletter} method="post" class:list={['flex flex-col justify-center gap-3 rounded-[18px] border border-line bg-panel p-8', cls]}>
+  <h3 class="m-0 text-[26px] font-bold">Meetup emails</h3>
+  <p class="m-0 text-soft">The lineup before each meetup, then the talks once they are up. About two emails a month.</p>
+  <label for="em" class="text-[15px] font-semibold">Email</label>
+  <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+  <span class="flex flex-wrap gap-2.5">
+    <input id="em" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="min-w-0 flex-[1_1_240px] rounded-xl border-2 border-edge bg-ink px-3.5 py-3 text-text placeholder:text-muted" />
+    <button type="submit" class="min-h-[52px] cursor-pointer rounded-xl border-0 bg-gold px-6 font-bold text-ink">Subscribe</button>
+  </span>
+</form>
