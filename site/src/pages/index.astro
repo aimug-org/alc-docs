@@ -7,6 +7,7 @@ import Thanks from '../components/Thanks.astro';
 import { eventLd as buildEventLd, publicTalks, upcomingTalks, nextEvent, allEvents, lineupEntries, fmtDay, fmtDate, fmtTime, now } from '../lib/data';
 import { stats, links, channels } from '../data/site';
 import Icon from '../components/Icon.astro';
+import SubscribeForm from '../components/SubscribeForm.astro';
 import { nightUrl } from '../components/content/content';
 import hero from '../assets/photos/room-feb2025.jpg';
 import room from '../assets/photos/room-sep2025.jpg';
@@ -220,16 +221,7 @@ const stageHeading = onDeck.length && days === 0 ? 'On stage tonight' : stageDat
         </div>
       </div>
     </div>
-    <form action={links.newsletter} method="post" class="flex flex-col justify-center gap-3 rounded-[18px] border border-line bg-panel p-8">
-      <h3 class="m-0 text-[26px] font-bold">Meetup emails</h3>
-      <p class="m-0 text-soft">The lineup before each meetup, then the talks once they are up. About two emails a month.</p>
-      <label for="em" class="text-[15px] font-semibold">Email</label>
-      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
-      <span class="flex flex-wrap gap-2.5">
-        <input id="em" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="min-w-0 flex-[1_1_240px] rounded-xl border-2 border-edge bg-ink px-3.5 py-3 text-text placeholder:text-muted" />
-        <button type="submit" class="min-h-[52px] cursor-pointer rounded-xl border-0 bg-gold px-6 font-bold text-ink">Subscribe</button>
-      </span>
-    </form>
+    <SubscribeForm id="subscribe" />
     <ul aria-label="Follow AIMUG" class="col-span-full m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-3 p-0">
       {channels.filter((c) => c.key !== 'mail').map((c) => (
         <li><a href={c.href} class="flex h-full items-start gap-3 rounded-[18px] border border-line bg-panel p-5 text-text no-underline hover:border-gold"><Icon name={c.key} size={24} class="mt-0.5 shrink-0 text-gold" /><span class="flex flex-col gap-0.5"><span class="font-bold">{c.label}</span><span class="text-[15px] text-soft">{c.blurb}</span></span></a></li>

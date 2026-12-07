@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import SubscribeForm from '../components/SubscribeForm.astro';
+---
+<Base title="Get the AIMUG lineup by email" description="AIMUG's own list: the lineup before each meetup, then the talks once they are up. About two emails a month, straight from us.">
+  <section aria-labelledby="sub-h" class="mx-auto max-w-[1240px] px-4 pt-12 pb-16 sm:px-8 sm:pt-16">
+    <p class="m-0 mb-2 font-mono text-sm tracking-[0.12em] text-gold">MEETUP EMAILS</p>
+    <h1 id="sub-h" class="m-0 font-display text-[clamp(52px,8vw,104px)] leading-[0.95] font-normal uppercase">Get the lineup by email</h1>
+    <p class="m-0 mt-4 max-w-[680px] text-xl text-soft">Meetup and Luma emails get buried. AIMUG's own list comes straight from us.</p>
+    <SubscribeForm class="mt-8 max-w-[680px]" />
+  </section>
+</Base>

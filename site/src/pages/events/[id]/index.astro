@@ -62,14 +62,15 @@ const btn2 = 'rounded-full border-2 border-text px-5 py-3 text-base font-bold te
         <dt class="font-mono text-sm text-muted uppercase">Where</dt><dd class="m-0 font-semibold">{place(e.venue)}{upcoming && e.online && <>, and on Zoom <span class="font-normal text-soft">(the link comes with your RSVP)</span></>}</dd>
         {e.afterparty && <><dt class="font-mono text-sm text-muted uppercase">After</dt><dd class="m-0 font-semibold">{place(e.afterparty)}</dd></>}
       </dl>
-      {upcoming ? (
+      {upcoming ? (<>
         <div class="flex flex-wrap gap-3.5" data-pagefind-ignore>
           {e.rsvp.luma && <a href={e.rsvp.luma} class={btn}>RSVP on Luma</a>}
           {e.rsvp.meetup && <a href={e.rsvp.meetup} class={btn2}>RSVP on Meetup</a>}
           {!e.rsvp.luma && !e.rsvp.meetup && <a href={links.meetup} class={btn2}>Follow on Meetup for the RSVP</a>}
           <a href={`/events/${ev.id}.ics`} class={btn2}>Add to calendar</a>
         </div>
-      ) : (
+        <p class="m-0 text-base" data-pagefind-ignore><a href="/subscribe/">Get the lineup by email</a></p>
+      </>) : (
         e.rsvp.meetup && <p class="m-0 text-base" data-pagefind-ignore><a href={e.rsvp.meetup}>This night on Meetup</a></p>
       )}
     </header>
