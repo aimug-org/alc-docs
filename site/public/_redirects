@@ -1,8 +1,4 @@
 # Cloudflare Pages redirects. Format: /old /new 301
-# Temporary (302): QR target on the Azuero Mesh fund slide (Colin's Dec 7 talk). The AIMUG Stripe donation link,
-# payments tagged fund=azuero-mesh. 302 so the destination can change later.
-/mesh https://donate.stripe.com/00w8wP1b7ewN6Zl6qb57W0g 302
-/mesh/ https://donate.stripe.com/00w8wP1b7ewN6Zl6qb57W0g 302
 # "Labs Timeline" links in the old docs pointed at a page that was never built; the docs index is the month-by-month timeline.
 /docs/labs_by_month /docs/ 301
 /labs_by_month /docs/ 301
