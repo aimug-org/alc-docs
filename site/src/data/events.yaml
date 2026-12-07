@@ -618,3 +618,16 @@
   # Pitches close the Monday before the meetup, 5 PM CT. CST, -06:00.
   lineupDate: 2026-11-30T12:00:00-06:00
   pitchDeadline: 2026-11-30T17:00:00-06:00
+  lineup:
+    - speaker: collier-king
+      title: "WatchTalk: Building a Voice Agent for the Apple Watch"
+      intro: Machine learning engineer at Cloudflare, with a voice agent on his wrist that answers from a computer at home.
+    - speaker: matt-walters
+      title: "Managing 110 Repos as a Graph: Multi-Repo Worktree Sets for Parallel Coding Agents"
+      intro: Founder of GitKB, back with a demo of running 110+ repos for parallel coding agents.
+    - speaker: joshua-haupt
+      title: "Deploying Safe and Secure and Agentic AI in the Cloud"
+      intro: Safeguards like MCP gateways that keep an agent's blast radius small.
+    - speaker: colin-mcnamara
+      title: "Who Gets to Change the Spec?"
+      intro: AIMUG's founder, bringing home the talk he gave at AIMUG Panama on Nov 30.

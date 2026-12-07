@@ -96,6 +96,8 @@
     - { label: LinkedIn, url: "https://www.linkedin.com/in/collierking/" }
     - { label: Website, url: "http://collierking.com/" }
     - { label: GitHub, url: "https://github.com/CollierKing" }
+    - { label: X, url: "https://x.com/CollierKing" }
+  release: 23b2bb6d-2fb4-4589-87e7-e2e3adb82c80
 
 - id: dave-sottimano
   name: Dave Sottimano
@@ -312,6 +314,8 @@
   photo: /speakers/matt-walters.jpg
   links:
     - { label: GitHub, url: "https://github.com/mateodelnorte" }
+    - { label: Website, url: "https://gitkb.com" }
+  release: b64b531c-facc-4dec-971b-2d6abe6d3cc7
 
 - id: stefano-casafranca
   name: Stefano Casafranca
@@ -350,3 +354,11 @@
 - id: randall-gossett
   name: Randall Gossett
   release: e44a8db7-150f-40f2-8335-6fec1985ab03
+
+- id: joshua-haupt
+  name: Joshua Haupt
+  links:
+    - { label: Website, url: "https://jnh.dev/" }
+    - { label: Blog, url: "https://hauptj.com/" }
+    - { label: LinkedIn, url: "https://www.linkedin.com/in/joshuahaupt" }
+  release: 1c14774c-b960-43c0-9adb-59bd8ad0792c
