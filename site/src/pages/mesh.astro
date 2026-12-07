@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Stripe links on the aimug.org account; every payment is tagged fund=azuero-mesh.
+// Prices: vault "2026-12-07 Quote - Azuero Mesh Donation Kits" (vendor prices with shipping, import tax, 15% margin, card fees).
+const options = [
+  { name: 'Responder kit', price: '$60', what: "A radio that pairs with a responder's phone and a field card in Spanish, for firefighters, civil protection and clinics. We buy them ten at a time.", href: 'https://donate.stripe.com/cNieVd3jfbkBcjF8yj57W0h' },
+  { name: 'Hilltop repeater', price: '$375', what: 'A solar repeater with antenna, mast, surge arrester and ground wire, shipped to Panama.', href: 'https://donate.stripe.com/28E5kD9HD4Wd3N95m757W0i' },
+  { name: 'School radio club', price: '$1,000', what: "A school's own solar repeater and ten radios, so students run and test their piece of the network.", href: 'https://donate.stripe.com/14A8wP8DzbkBcjF15R57W0j' },
+  { name: 'School radio club starter', price: '$520', what: "A school's own solar repeater and two radios, to start a club.", href: 'https://donate.stripe.com/9B600jdXT1K1erNeWH57W0k' },
+  { name: 'Any amount', price: 'You choose', what: 'Give what you like, from $10.', href: 'https://donate.stripe.com/00w8wP1b7ewN6Zl6qb57W0g' },
+];
+
+const btn = 'inline-flex min-h-[48px] items-center justify-center rounded-full bg-gold px-6 text-base font-bold text-ink no-underline hover:bg-gold-hi hover:text-ink';
+---
+<Base title="Azuero Mesh" description="An emergency text network for Panama's Azuero coast: solar LoRa radios on hilltops that pass text messages with no cell service, grid power or internet.">
+  <div class="mx-auto flex max-w-[1240px] flex-col gap-12 px-4 pt-12 pb-16 sm:px-8 sm:pt-16">
+    <section aria-labelledby="mesh-h" class="flex max-w-[760px] flex-col gap-4">
+      <p class="m-0 font-mono text-sm tracking-[0.12em] text-gold uppercase">Azuero Mesh</p>
+      <h1 id="mesh-h" class="m-0 font-display text-[clamp(48px,8vw,96px)] leading-[0.95] font-normal uppercase">An emergency text network for Panama's Azuero coast</h1>
+      <p class="m-0 text-xl text-soft">On 9 October 2026 an M7.5 earthquake hit near Tonosí, on Panama's Azuero peninsula (SINAPROC; USGS reported 7.7). AIMUG Panama members were affected, and they responded. The next quake could knock out power and the cell towers, and much of this coast has no cell signal to begin with.</p>
+      <p class="m-0 text-lg text-soft">The plan is a MeshCore network. Small solar LoRa radios on hilltops pass text messages from hill to hill, with no cell service, grid power or internet, and people pair a pocket radio with their phone over Bluetooth. Twelve hilltop sites in three phases would reach an estimated 64 to 74% of people on the coast. Nothing is built yet. A field test runs between December and the first quarter of 2027.</p>
+      <p class="m-0 text-lg text-soft">Colin McNamara is paying for the first repeater and the field-test network himself. Gifts pay for what comes after.</p>
+    </section>
+
+    <section aria-labelledby="give-h" class="flex flex-col gap-6">
+      <h2 id="give-h" class="m-0 font-display text-[clamp(40px,5vw,60px)] leading-none font-normal uppercase">Pick what to fund</h2>
+      <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-4 p-0">
+        {options.map((o) => (
+          <li class="flex flex-col gap-3 rounded-[18px] border border-line bg-panel p-6">
+            <p class="m-0 font-mono text-sm tracking-[0.12em] text-muted uppercase">{o.name}</p>
+            <p class="m-0 font-display text-[clamp(40px,5vw,48px)] leading-none">{o.price}</p>
+            <p class="m-0 flex-1 text-soft">{o.what}</p>
+            <a href={o.href} class={btn} aria-label={`Give: ${o.name}, ${o.price}`}>{o.price === 'You choose' ? 'Give any amount' : `Give ${o.price}`}</a>
+          </li>
+        ))}
+      </ul>
+      <p class="m-0 max-w-[760px] text-sm text-muted">Prices are current vendor prices with shipping to Panama, import tax, a 15% margin and card fees, checked 7 December 2026. AIMUG collects gifts through Stripe and spends them on the hardware and getting it to Panama. Gifts are not tax-deductible.</p>
+    </section>
+
+    <section aria-labelledby="more-h" class="flex max-w-[760px] flex-col gap-3">
+      <h2 id="more-h" class="m-0 text-[26px] font-bold">Learn more and follow along</h2>
+      <ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-soft marker:text-gold">
+        <li><a href="https://colinmcnamara.com/talks/azuero-mesh">The talk</a></li>
+        <li><a href="https://github.com/colinmcnamara/azuero-mesh-spec">The coverage model and its spec</a></li>
+        <li><a href="/subscribe/">Get AIMUG emails</a> to follow along.</li>
+      </ul>
+    </section>
+  </div>
+</Base>
