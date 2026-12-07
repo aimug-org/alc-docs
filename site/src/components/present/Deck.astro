@@ -87,6 +87,7 @@ const [bgRoomSep, bgRoomFeb, bgPlate] = await Promise.all([bg(roomSep), bg(roomF
             <p class="lead wide">The AI Middleware Users Group, in Austin and online. Our talks cover the boundary between pure research and early implementation.</p>
             <div class="stats">
               <p><span>{stats.meetupMembers.toLocaleString('en-US')}</span>members on Meetup</p>
+              <p><span>{stats.lumaPeople.toLocaleString('en-US')}</span>people on Luma</p>
               <p><span>{stats.youtubeViews.toLocaleString('en-US')}</span>views on YouTube</p>
             </div>
           </div>
@@ -117,10 +118,16 @@ const [bgRoomSep, bgRoomFeb, bgPlate] = await Promise.all([bg(roomSep), bg(roomF
             {e.sponsor && (
               <p class="lead sponsor">Tonight's food and drinks: {e.sponsor.logo ? <img src={e.sponsor.logo} alt={e.sponsor.name} /> : e.sponsor.name}</p>
             )}
-            <p class="partners">Thanks also to ACC's Center for Government and Civic Service, our venue and education partner, and to LangChain, where we started.</p>
+            <div class="give">
+              <div>
+                <p class="partners">Thanks also to ACC's Center for Government and Civic Service, our venue and education partner, and to LangChain, where we started.</p>
+                <p class="ask">Help keep AIMUG free.<br /><strong>aimug.org/support</strong></p>
+              </div>
+              <img class="qr" src="/qr/support.svg" alt="QR code for aimug.org/support" width="176" height="176" />
+            </div>
             <Image src={parrotMug} alt="" class="parrot-mug" width={420} />
           </div>
-          <aside class="notes"><p>These are the people who help us keep meeting, learning and sharing. Thank you.</p><p>Pause on the names, then thank CGCS at ACC for the room.</p></aside>
+          <aside class="notes"><p>These are the people who help us keep meeting, learning and sharing. Thank you.</p><p>Pause on the names, then thank CGCS at ACC for the room.</p><p>Point at the QR code: anyone can chip in at aimug.org/support.</p></aside>
         </section>
 
         <section data-slide="where" data-background-color="#06182b" data-background-image={bgPlate} data-background-opacity="0.5">
@@ -272,6 +279,12 @@ const [bgRoomSep, bgRoomFeb, bgPlate] = await Promise.all([bg(roomSep), bg(roomF
       .reveal .thanks { padding-right: 380px; }
       .reveal .thanks .lead { font-size: 30px; max-width: none; }
       .reveal .thanks .supporters { margin-top: 30px; }
+      /* The partners line sits beside the QR so 15 names still fit in 720px (checked 2026-12-07). */
+      .reveal .thanks .give { display: flex; align-items: flex-end; gap: 32px; margin-top: 26px; max-width: 752px; }
+      .reveal .thanks .give > div > * + * { margin-top: 14px; }
+      .reveal .thanks .give .partners { font-size: 26px; }
+      .reveal .thanks .give .ask { font-size: 28px; color: var(--color-text); }
+      .reveal .thanks .give .qr { flex: none; width: 176px; height: 176px; padding: 8px; background: #fff; border-radius: 12px; margin: 0; }
       .reveal .supporters { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 56px; row-gap: 6px; font-size: 34px; font-weight: 600; }
       .reveal .supporters li { white-space: nowrap; }
       .reveal .partners { font-size: 28px; color: var(--color-soft); max-width: 760px; }

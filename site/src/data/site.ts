@@ -1,8 +1,9 @@
 // Numbers on the home page. Update by hand when they move; each says when it was counted.
 export const stats = {
-  asOf: '2026-10-09',
-  meetupMembers: 2264,
-  youtubeViews: 34097,
+  asOf: '2026-12-07',
+  meetupMembers: 2318, // the Meetup group page, logged out, 2026-12-07
+  lumaPeople: 320, // People on the AIMUG Luma calendar (manage page), 2026-12-07
+  youtubeViews: 39435, // the YouTube channel's About panel, 2026-12-07
 };
 
 export const links = {
