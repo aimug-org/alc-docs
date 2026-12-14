@@ -15,7 +15,7 @@ This repository contains the documentation and blog posts for the Austin LangCha
   - `/src` - React components and customizations
   - `/static` - Static assets like images
   - `/email-templates` - Email templates for mailing list communications
-- `/austin_langchain` - Community labs and projects
+- Community labs and projects live in the separate [aimug-org/austin_langchain](https://github.com/aimug-org/austin_langchain) repo, not in this one:
   - `/labs` - Hands-on labs organized by LangChain course numbers (101-112)
   - `/mcps` - Model Context Protocol servers
   - `/resources` - Meeting notes, presentations, and community resources
