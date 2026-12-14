@@ -52,10 +52,10 @@ npm install
 # Start development server
 npm run dev
 
-# Build for production (runs the data and link checks first)
+# Build for production (checks the data, builds, then checks the links)
 npm run build
 
-# Serve the built site with Pages Functions
+# Serve the built site with Pages Functions (needs a global wrangler CLI)
 npm run preview
 
 # Deploys happen on push to main (Cloudflare Pages)

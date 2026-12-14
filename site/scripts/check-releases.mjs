@@ -3,7 +3,7 @@
 // Usage: node scripts/check-releases.mjs [events.yaml speakers.yaml]   (defaults to the files in src/data/)
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { load } from 'js-yaml'; // a dependency of astro, already in the lockfile
+import { load } from 'js-yaml';
 
 const data = (name) => fileURLToPath(new URL(`../src/data/${name}`, import.meta.url));
 const [eventsFile = data('events.yaml'), speakersFile = data('speakers.yaml')] = process.argv.slice(2);

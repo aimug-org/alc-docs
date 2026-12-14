@@ -39,8 +39,8 @@ To contribute to this project, you'll need:
 Once you've set up the project, you can run several commands:
 
 - `npm run dev`: Starts the development server.
-- `npm run build`: Runs the data and link checks, then builds the static site into `dist/`. Any failure stops the deploy.
-- `npm run preview`: Serves the built site locally with Cloudflare Pages Functions.
+- `npm run build`: Checks the data, builds the static site into `dist/`, then checks the links. Any failure stops the deploy.
+- `npm run preview`: Serves the built site locally with Cloudflare Pages Functions. It needs the [Wrangler](https://developers.cloudflare.com/workers/wrangler/) CLI, which is not a project dependency: `npm install -g wrangler`.
 
 Cloudflare Pages deploys `main` automatically, and the site also rebuilds once a day.
 
