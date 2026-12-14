@@ -7,8 +7,8 @@ Astro site on Cloudflare Pages. Run everything from `site/`.
 - Times in `events.yaml` carry a UTC offset: CDT (second Sunday of March to first Sunday of November) is `-05:00`, CST is `-06:00`. Example: `2026-11-02T18:00:00-06:00`.
 - A bare date (`2026-11-02`) is UTC midnight, which is the evening before in Austin. Always give a time.
 - `publishAt` in a night mapping can be local `"YYYY-MM-DD HH:mm"` (Austin time, offset added for you) or a full ISO string.
-- The site rebuilds daily at 16:15 UTC (11:15 AM CDT / 10:15 AM CST), so "next event" and premieres flip without a push.
-- `npm run build` runs `check-data.mjs`, `check-releases.mjs`, `astro check`, `astro build`, `pagefind`. Any failure stops the deploy; the message says what to fix.
+- The site rebuilds daily at 17:15 UTC (12:15 PM CDT / 11:15 AM CST), so "next event" and premieres flip without a push.
+- `npm run build` runs `check-data.mjs`, `check-releases.mjs`, `astro check`, `astro build`, `write-redirects.mjs`, `pagefind`, `check-urls.mjs`. Any failure stops the deploy; the message says what to fix.
 
 ## Add an event
 

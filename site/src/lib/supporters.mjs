@@ -4,7 +4,7 @@
 // and one warning, never a failed build. Plain JS so scripts/test-supporters.mjs can import it with node.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { load } from 'js-yaml'; // a dependency of astro, already in the lockfile
+import { load } from 'js-yaml';
 
 /** "Cameron Rohn" -> "Cameron R."; one word as is; "" for anything empty, with an @ or with a digit (an email or a
  * phone number must never show). */

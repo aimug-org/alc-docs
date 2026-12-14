@@ -4,13 +4,18 @@ This repository contains the documentation and blog posts for the Austin LangCha
 
 ## Project Structure
 
-- `/main-docs` - Main Docusaurus site
+- `/site` - aimug.org: the Astro site on Cloudflare Pages (runbook: `site/README.md`)
+  - `/src/content` - Blog posts, docs and talks
+  - `/src/data` - Events, speakers, supporters and site settings
+  - `/scripts` - Build checks and content tools
+  - `/functions` - Cloudflare Pages Functions
+- `/main-docs` - Archived Docusaurus site (reference only, not built or deployed)
   - `/blog` - Blog posts and announcements
   - `/docs` - Technical documentation organized by month/year
   - `/src` - React components and customizations
   - `/static` - Static assets like images
   - `/email-templates` - Email templates for mailing list communications
-- `/austin_langchain` - Community labs and projects
+- Community labs and projects live in the separate [aimug-org/austin_langchain](https://github.com/aimug-org/austin_langchain) repo, not in this one:
   - `/labs` - Hands-on labs organized by LangChain course numbers (101-112)
   - `/mcps` - Model Context Protocol servers
   - `/resources` - Meeting notes, presentations, and community resources
@@ -29,43 +34,42 @@ This worktree uses a Python virtual environment for the video pipeline:
 
 ## Technologies
 
-- **Docusaurus** (React-based documentation framework)
+- **Astro** on Cloudflare Pages (the live site, in `site/`)
 - **Markdown** for content
 - **Mermaid** for diagrams and visualizations
 - **Python** scripts for automation
-- **Node.js** (v18+) for development
+- **Node.js** 22.23.4 or later for development
 
 ## Development Commands
 
 ```bash
-# Navigate to main docs directory
-cd main-docs
+# The live site
+cd site
 
 # Install dependencies
 npm install
 
 # Start development server
-npm start
+npm run dev
 
-# Build for production
+# Build for production (checks the data, builds, then checks the links)
 npm run build
 
-# Serve built site locally
-npm run serve
+# Serve the built site with Pages Functions (needs a global wrangler CLI)
+npm run preview
 
-# Deploy to GitHub Pages
-npm run deploy
+# Deploys happen on push to main (Cloudflare Pages)
 ```
 
 ## Content Guidelines
 
 - Blog posts should include truncation marker (`<!-- truncate -->`) after introduction
-- Check tags against defined tags in `/main-docs/blog/tags.yml`
+- New content goes in `site/src/content`; `site/README.md` has the steps
 - Follow existing naming conventions for files and directories
 - Create `.context.md` files for new blog posts to document purpose
-- Organize content by month/year in `/main-docs/docs/` directory
+- Organize docs by month/year in `site/src/content/docs/`
 
-## Key Components
+## Key Components (archived Docusaurus site)
 
 - **IndependenceDayPopup** - Fundraising campaign popup
 - **NewsletterPopup** - Mailing list subscription popup

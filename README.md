@@ -4,22 +4,22 @@ Welcome to the official repository for the Austin LangChain community group docu
 
 ## About 📚
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator. It's designed to be easy to use and maintain, perfect for our community documentation needs.
+This is the source for [aimug.org](https://aimug.org). The live site is the [Astro](https://astro.build/) project in `site/`, deployed on Cloudflare Pages. `site/README.md` is the monthly runbook. `main-docs/` is the old Docusaurus site, kept as an archive and no longer built.
 
 ## Getting Started 🚀
 
 To contribute to this project, you'll need:
 
-- [Node.js](https://nodejs.org/) (version 18 or above)
+- [Node.js](https://nodejs.org/) 22.23.4 or later (the version Astro requires)
 - [npm](https://www.npmjs.com/) (usually comes with Node.js)
 
 ### Installation
 
-1. Clone the repository - move to main-docs:
+1. Clone the repository and move to `site/`:
    ```
    git clone https://github.com/aimug-org/alc-docs.git
    cd alc-docs
-   cd main-docs
+   cd site
    ```
 
 2. Install dependencies:
@@ -29,19 +29,20 @@ To contribute to this project, you'll need:
 
 3. Start the development server:
    ```
-   npm run start
+   npm run dev
    ```
 
-4. Open your browser and visit `http://localhost:3000` to see the website.
+4. Open your browser and visit `http://localhost:4321` to see the website.
 
 ### Available Commands
 
 Once you've set up the project, you can run several commands:
 
-- `npm start`: Starts the development server.
-- `npm run build`: Bundles your website into static files for production.
-- `npm run serve`: Serves the built website locally.
-- `npm run deploy`: Publishes the website to GitHub pages.
+- `npm run dev`: Starts the development server.
+- `npm run build`: Checks the data, builds the static site into `dist/`, then checks the links. Any failure stops the deploy.
+- `npm run preview`: Serves the built site locally with Cloudflare Pages Functions. It needs the [Wrangler](https://developers.cloudflare.com/workers/wrangler/) CLI, which is not a project dependency: `npm install -g wrangler`.
+
+Cloudflare Pages deploys `main` automatically, and the site also rebuilds once a day.
 
 ## Contributing 🤝
 
@@ -56,7 +57,7 @@ We welcome contributions from all members of the Austin LangChain community! Whe
 
 ## Learn More 🧠
 
-To learn more about Docusaurus, check out the [official documentation](https://docusaurus.io/docs). It's a great resource for understanding how to customize and extend your site.
+See `site/README.md` for adding events, lineups and talks, and the [Astro documentation](https://docs.astro.build/) for the framework.
 
 ## Community 💬
 

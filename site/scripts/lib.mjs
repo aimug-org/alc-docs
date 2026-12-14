@@ -1,7 +1,7 @@
 // Shared by import-night.mjs and backfill-youtube.mjs.
 import { readdirSync, readFileSync, writeFileSync, renameSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { load } from 'js-yaml'; // a dependency of astro
+import { load } from 'js-yaml';
 
 export const siteDir = new URL('..', import.meta.url).pathname;
 export const talksDir = join(siteDir, 'src/content/talks');
