@@ -1,4 +1,8 @@
-# Website
+# Archived: old Docusaurus site
+
+aimug.org is the Astro site in `../site`. Its content was copied from here once by `site/scripts/migrate-content.mjs`, and this folder is no longer built or deployed. It stays as a reference for the old blog, docs, `communications-kit/` and `email-templates/`. `package.json` and `package-lock.json` were removed on 2026-12-13 so its unused dev-server dependencies stop raising Dependabot alerts; restore them from git history if you ever need to run it again.
+
+## Original README
 
 This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
 
