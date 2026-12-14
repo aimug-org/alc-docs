@@ -17,7 +17,7 @@
     "@fontsource/anton": "5.3.0",
     "@fontsource/barlow": "5.3.0",
     "@fontsource/jetbrains-mono": "5.3.0",
-    "astro": "7.4.2",
+    "astro": "7.4.7",
     "reveal.js": "6.0.2"
   },
   "devDependencies": {
